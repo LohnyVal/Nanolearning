@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <div class="wrapper">
+            <div class="icon"><img src="/img/login-icon.svg" alt=""></div>
+            <form action="" method="post" class="login-form">
+                <h1>REGSITRER</h1>
+                <div class="input-container">
+                    <input type="email" name="email" id="email" placeholder="Email" required>
+                    <input type="password" name="password" id="password" placeholder="Passord" required>
+                    <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Sjekk passord" required>
+                </div>
+                <button>REGISTRER</button>
+                <% if (error) { %>
+                    <p class="error"><%= error %></p>
+                <% } %>
+                <p>Har allerde bruker? <a href="/">Logg in her</a></p>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

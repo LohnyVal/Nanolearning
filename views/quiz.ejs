@@ -1,0 +1,29 @@
+<%- include("./partials/head.ejs") %>
+<body>
+  <%- include("./partials/nav.ejs") %>
+  <main class="quiz-main">
+    <div class="quiz-wrapper">
+        <div class="quiz-wrapper-top">
+          <p>Spørsmål: <%= id %>/<%= get_total_question%></p>
+          <div class="quiz-progress-bar-div">
+            <span class="quiz-lesson-bar" style="width: <%= percent %>%"></span>
+          </div>
+          <p>Quiz</p>
+        </div>
+        <div class="quiz-wrapper-bottom">
+          <div class="quiz-qustion-div">
+            <p>Spørsmål:<%= id %></p>
+            <h1><%= currentQuestion.question %></h1>
+          </div>
+          <div class="answers-div">
+            <form action="/quiz/<%= id %>/validation" method="post">
+              <% currentQuestion.options.forEach((option) =>{ %>
+                  <button name="answer" value="<%= option %>"><span class="option">A</span><span class="option-name"><%= option %></span></button>
+             <% }) %>
+            </form>
+          </div>
+        </div>
+    </div>
+  </main>
+
+</body>

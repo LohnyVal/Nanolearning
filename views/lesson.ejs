@@ -1,0 +1,103 @@
+
+<%- include("./partials/head.ejs") %>
+<body>
+  <%- include("./partials/nav.ejs") %>
+  <main class="lesson-main">
+      <div class="lesson-wrapper">
+        <div class="lesson-wrapper-top-bar">
+          <p class="category-text"><%= lesson.category %> <%= lesson.number%> / <%= total %></p>
+          <div class="lesson-progress-bar">
+            <span class="lesson-progress" style="width: <%= percent %>%"></span>
+          </div>
+          <p><%= lesson.time %> min</p>
+        </div>
+        <div class="lesson-wrapper-bottom">
+          <div class="lesson-wrapper-left">
+            <div class="lesson-wrapper-left-top">
+              <h2><%= lesson.title %></h2>
+            </div>
+            <div class="lesson-wrapper-left-middle">
+              <p><%= lesson.description %></p>
+            </div>
+            <div class="lesson-wrapper-left-bottom">
+              <% if(lesson.id === 2){ %>
+                <h3 class="folder-description-title">Slik er mappene organisert</h3>
+                  <p class="folder-description">Mappene ligger noe som ligner på et tre. Den øverste mappen er root (/). Alle andre mapper ligger under denne mappen.</p>
+                  <pre class="tree"><%= lesson.tree %></pre>
+            <%  } %>
+            <% if(lesson.id === 3){ %>
+                <h3 class="folder-description-title">Slik kan det se ut hvis du bruker ls på hjemmemappen din</h3>
+                  <p class="folder-description">Dette er noe av resultatet ved å bruek kommandoen ls. Den viser hvilke filer og mapper som likker i mappen du bruker kommandoen på!</p>
+                  <pre class="tree"><span>$</span><%= lesson.tree %></pre>
+            <%  } %>
+  
+            <% if(lesson.id === 5){ %>
+                <h3 class="folder-description-title">Dette skjer om du bruker mkdir kommandoen</h3>
+                  <p class="folder-description">Dette er resultatet av av å bruke mkdir. Du oppretter en mappe ved å bruke mkdir og et argument som er navnet til mappen</p>
+                  <pre class="tree"><span>$</span><%= lesson.tree %>   <span>bilder</span></pre>
+            <%  } %>
+            <% if(lesson.id === 6){ %>
+                <h3 class="folder-description-title">Dette skjer om du bruker touch kommandoen</h3>
+                  <p class="folder-description">Dette er resultatet av av å bruke touch. Du oppretter en fil ved å bruke touch og et argument som index.html hvor navnet til filen og .html er filendelsen som sier noe om hva slags fil det er</p>
+                  <pre class="tree"><span>$</span><%= lesson.tree %>   <span>index.html</span></pre>
+            <%  } %>
+
+              <% if(lesson.id === 1){ %>
+                <% lesson.commands.forEach(command =>{ %>
+                    <p><span>$</span> <%= command.cmd %></p>
+                <%}) %>
+             <% } %>
+            </div>
+          </div>
+          
+          <div class="lesson-wrapper-right">
+            <% if(lesson.examples){ %>
+                  <div class="lesson-wrapper-right-top">
+                    <h2><%= lesson.title_option %></h2>
+                  </div>
+                  <div class="lesson-wrapper-right-middle">
+                    <% if(lesson.description_option){ %>
+                        <p><%= lesson.description_option %></p>
+                   <% } %>
+                   <% if(lesson.description_argument){ %>
+                        <p><%= lesson.description_argument %></p>
+                        <p><span class="obs">OBS:</span>I terminalen skiller mellomrom ordene i en kommando. Det første ordet er kommandoen, resten som kommer etter er options og argumneter.</p>
+                   <% } %>
+                    
+                  </div>
+                  <div class="lesson-wrapper-right-bottom">
+                    <% if(lesson.usage_area){ %>
+                        <p class="info-about-no-options-text"><%= lesson.usage_area %></p>
+                    <% } %>
+                    <% lesson.examples.forEach(example => { %>
+                        <div class="example-command-div">
+                          <div class="example-command">
+                            
+                            <p class="command-description"><%= example.text %></p>
+                            <p class="command-text"><span>$</span> <%= example.cmd %></p>
+                          </div>
+                        </div>
+                   <% }) %>
+                  </div>
+           <% } %>
+           
+            
+          </div>
+
+        </div>
+        <div class="button-next-prev-div">
+          <% if (prevId) { %>
+            <a href="/lesson/<%= prevId %>" class="button button-prev">Forrige</a>
+          <% } else { %>
+            <a href="/portal/<%= prevId %>" class="button button-prev">Tilbake</a>
+          <% } %>
+
+          <form method="POST" action="/lesson/<%= lesson.id %>/done">
+            <button type="submit" class="button button-next"><%= nextId ? "Neste" : "Fullfør" %></button>
+          </form>
+        </div>
+      </div>
+  </main>
+
+</body>
+</html>

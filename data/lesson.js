@@ -1,0 +1,160 @@
+ module.exports = [
+    {
+        id: 1,
+        number: 1,
+        title: "Hva er terminalen?",
+        title_option: "Hva er option og argumenter?",
+        time: 2,
+        status: "locked",
+        category: "Terminal:",
+        description: "Terminalen lar deg som bruker styre datamskinenen din med tekst kommandoer. Vi skal se på kommandoene pwd, ls, mkdir, touch, cd, man, og cat i denne nanolæringen. La oss komme i gang med å bruke kommandoene!",
+        description_option: "Options er ett tillegg man skriver etter en kommando for å endre hvordan kommandoen utføres.",
+        description_argument: "Et argument i Linux er informasjon man gir til en kommando og forteller kommandoen hva den skal jobbe med. ",
+        commands: [
+            {cmd: "pwd", text: "Viser mappen du står i"},
+            {cmd: "ls", text: "Viser innhold i mappen"},
+            {cmd: "mkdir", text: "Lager en mappe i mappen du er i"},
+            {cmd: "touch", text: "lager en fil i mappen du er i"},
+            {cmd: "cd", text: "Bytter mappe"},
+            {cmd: "man", text: "Viser innhold i mappen"},
+            {cmd: "cat", text: "Leser filer og viser innholdet"}
+        ],
+        examples: [
+            {cmd: "ls -l", text: "Her brukes en kommando med option"},
+            {cmd: "cd /", text: "Her brukes en kommando med et argument "},
+            {cmd: "cd /", text: "Her brukes en kommando med et argumemt"},
+        ]
+    },
+    {
+        id: 2,
+        number: 2,
+        title: "cd",
+        title_option: "Argument",
+        time: 2,
+        status: "locked",
+        category: "Commands:",  
+        description: "cd kommandoen gjør det mulig for brukeren å navigere i mappene på datamaskinen sin. cd står for change directory. Man kan bruke kommandoen med et argumentent som forteller hva kommandoen skal gjøre noe med",
+        commands: [
+            {cmd: "cd", text: "Viser mappen du står i"},
+        ],
+        examples: [
+            {cmd: "cd ~", text: "Går til hjemmemappen din"},
+            {cmd: "cd /", text: "Går til root som er den øverste mappen som alle andre mapper og filer befinner seg i"},
+            {cmd: "cd ..", text: "Går til den overordna mappen som den mappen du er i ligger i"}
+        ],
+        tree: `/
+├── home
+│   └── ola
+│       ├── Documents
+│       └── Downloads
+└── etc`
+    },
+    {
+        id: 3,
+        number: 3,
+        title: "ls",
+        title_option: "Options",
+        time: 2,
+        status: "locked",
+        category: "Commands:",
+        description: "ls er en kommando som lar deg se innholdet i en mappe. Kommandoen brukes for å gjøre det lettere å se hvilke mapper eller filler du jobber med eller for å skjekke om en fil eller mappe eksisterer i mappen. ls kommandoen har mange andre nyttige funksjoner som vi ser på mer i eksemplene ved bruk av options.",
+        commands: [
+            {cmd: "cd", text: "Viser mappen du står i"},
+            {cmd: "ls", text: "Viser innhold i mappen"}
+        ],
+        examples: [
+            {cmd: "ls -l", text: "Viser innholde i mappen linje for linje med a informasjon om mapper og filer"},
+            {cmd: "ls -a", text: "Viser alle mapper og filer inkludert sjulte filer"},
+            {cmd: "ls -la", text: "Går til den overordna mappen som den mappen du er i ligger i"}
+        ],
+        tree: ` ls
+        
+Documents  Downloads`
+    },
+    {
+        id: 4,
+        number: 4,
+        title: "pwd",
+        title_option: "Eksempel",
+        usage_area: "Det finnes options til kommandoen men er sjelden brukt, men her er et senario hvordan kommandoen blir brukt i praksis.",
+        time: 2,
+        status: "locked",
+        category: "Commands",
+        description: "pwd kommandoen står for print working directory og denne kommandoen viser den fullstedninge filstien til mappen du bruker kommandoen på. Kommanden blir brukt ofte ved når noen har mistet oversikten over hvilken mappe en befinner seg i. ",
+        commands: [
+            {cmd: "pwd", text: "Viser mappen du står i"},
+        ],
+        examples: [
+            {cmd: "cd /nettside", text: "Går til mappen du velger"},
+            {cmd: "pwd", text: "Sjekker om man har kommet inn på valgt mappe"},
+            {cmd: "ls", text: "Viser alt innholde i mappen"}
+        ],
+    },
+    {
+        id: 5,
+        number: 5,
+        title: "mkdir",
+        title_option: "Option og argument",
+        time: 2,
+        status: "locked",
+        category: "Commands:",
+        description: "mkdir står for make directory. Directory er det engelske ordet for mappe og nå du da bruker kommandoen mkdir lages det en mappe i den mappen du står i. ",
+        commands: [
+            {cmd: "mkdir", text: "Viser mappen du står i"},
+        ],
+        examples: [
+            {cmd: "mkdir bilder", text: "Lager en mappe som heter bilder hvor argumentet er navnet på mappen du lager"},
+            {cmd: "mkdir -v bilder", text: "Laget en mappe som heter bilder. Vi legger -v som står for verbose som skriver ut en bekrefteolse på at mappen er laget"}
+        ],
+        tree: ` mkdir bilder
+
+Documents  Downloads`   
+    },
+    {
+        id: 6,
+        number: 6,
+        title: "touch",
+        title_option: "Option og argument",
+        time: 2,
+        status: "locked",
+        category: "Commands:",
+        description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
+        commands: [
+            {cmd: "touch", text: "Viser mappen du står i"},
+        ],
+        examples: [
+            {cmd: "touch index.html main.css script.js", text: "Lager flere filer med mellom rom mellom vært argument"},
+            {cmd: "touch -c", text: "Lager ikke filen om den allerede eksisterer"},
+            {cmd: "ls", text: "Sjekker om filen er opprettet"},
+        ],
+        tree: ` touch index.html
+
+Documents  Downloads`  
+    },
+    {
+        id: 7,
+        number: 7,
+        title: "cat",
+        time: 2,
+        status: "locked",
+        category: "Commands:",
+        description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
+        commands: [
+            {cmd: "cat", text: "Viser mappen du står i"},
+        ]
+    },
+    {
+        id: 8,
+        number: 8,
+        title: "man",
+        time: 2,
+        status: "locked",
+        category: "Hjelp:",
+        description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
+        commands: [
+            {cmd: "man", text: "Viser mappen du står i"},
+
+        ]
+    },
+
+]

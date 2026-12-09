@@ -1,0 +1,64 @@
+<%- include("./partials/head.ejs",{script: "portal.js"}) %>
+<body>
+    <%- include("./partials/nav.ejs") %>
+    <main class="portal-main">
+        <div class="wrapper-portal">
+            <div class="portal-box-left portal-size">
+                <div class="portal-box-left-top portal-box-left-size">
+                    <h1>Linux terminal & kommandoer</h1>
+                    <p>Lær å bruke linux terminal og bruke ulike kommandoer. <%= lessons.length %> korte leksjoner på tilsammen <%= totalTime %> min</p>
+                    <div class="progress-bar-div">
+                        <div class="progress-bar-top">
+                            <p><%= done %> av <%= lessons.length %> leksjoner</p>
+                            <p><%= totalTime %> min</p>
+                        </div>
+                        <div class="progress-bar-bottom">
+                            <div class="progress-bar">
+                                <span class="progress-amount" style="width: <%= percent %>%"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="toLession">START OPPLÆRING</button>
+                    <form action="/reset" method="post" onsubmit="return confirm(`Vil du nullstille progressjonen din fulstendig?`)" class="reset-lesson-form">
+                        <button type="submit">Nullstill fremdrift</button>
+                    </form>
+                </div>
+                <div class="portal-box-left-bottom portal-box-left-size">
+
+                    <ol>
+                    <% lessons.forEach(lesson => { %>
+                        <li>
+                        <div class="marker <%= lesson.status %>"><%= lesson.number %></div>
+                        <a class="lesson" href="/lesson/<%= lesson.id %>">
+                            <div class="lessson-font-size">Leksjon <%= lesson.id %>: <%= lesson.title %></div>
+                            <span class="pill <%= lesson.status %>">
+                            <%= lesson.status === "ok" ? "Fullført" : lesson.status === "cur" ? "Pågår" : "Ikke startet" %>
+                            </span>
+                        </a>
+                        </li>
+                    <% }) %>
+
+                         
+                </ol>
+                </div>
+            </div>
+            <div class="portal-box-right portal-size">
+                <div class="portal-box-right-top">
+                    <span class="material-symbols-outlined">
+                         quiz
+                    </span>
+                </div>
+                <div class="portal-box-right-middle">
+                    <h2>Quiz</h2>
+                    <p>Ta quizzen for å enten teste din nåværende kunnskap eller prøv quizzen etter at du har gjennomført nanolæringskurset!</p>
+                </div>
+                <div class="portal-box-right-bottom">
+                    <div class="quiz-button-div">
+                        <a href="/quiz/1">Start quiz <span class="material-symbols-outlined">arrow_right_alt</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

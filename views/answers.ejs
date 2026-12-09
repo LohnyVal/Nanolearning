@@ -1,0 +1,27 @@
+<%- include("./partials/head.ejs") %>
+<body>
+     <%- include("./partials/nav.ejs") %>
+    <main class="answer-main">
+        <div class="answer-wrapper">
+            <div class="answer-wrapper-div-one">
+                <div class="complete">
+                    <span class="material-symbols-outlined">
+                        check
+                    </span>
+                </div>
+                <h2>Quiz fullført</h2>
+                <p>Her er resultatet ditt</p>
+            </div>
+            <div class="answer-wrapper-div-two">
+                <div class="show-result-div">
+                    <h3>Rikitge svar</h3>
+                    <div><p><%=  answer_count %>/ <%=  get_all_answers %></p></div>
+                </div>
+            </div>
+            <div class="answer-wrapper-div-three">
+                <a href="/quiz/1" class="start-quiz"><span class="material-symbols-outlined">autorenew</span>Start quiz på nytt</a>
+                <a href="/portal" class="back-button"><span class="material-symbols-outlined"> arrow_back</span>Tilbake til hovedsiden</a>
+            </div>
+        </div>
+    </main>
+</body>
