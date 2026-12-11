@@ -6,7 +6,7 @@
             <div class="portal-box-left portal-size">
                 <div class="portal-box-left-top portal-box-left-size">
                     <h1>Linux terminal & kommandoer</h1>
-                    <p>Lær å bruke linux terminal og bruke ulike kommandoer. <%= lessons.length %> korte leksjoner på tilsammen <%= totalTime %> min</p>
+                    <p>Lær å bruke linux terminal og bruke ulike kommandoer. <%= lessons.length %> korte leksjoner på tilsammen <%= totalTime %> min. Du vil få setifikat når alle leksjoner er ferdig!</p>
                     <div class="progress-bar-div">
                         <div class="progress-bar-top">
                             <p><%= done %> av <%= lessons.length %> leksjoner</p>
@@ -18,7 +18,15 @@
                             </div>
                         </div>
                     </div>
-                    <button id="toLession">START OPPLÆRING</button>
+
+                    <% if(lessonStarted){ %>
+                        <button id="toLession">FORTSETT OPPLÆRING</button>
+                        
+                   <% }else{ %>
+                        <button id="toLession">START OPPLÆRING</button>
+                  <% } %>
+
+                 
                     <form action="/reset" method="post" onsubmit="return confirm(`Vil du nullstille progressjonen din fulstendig?`)" class="reset-lesson-form">
                         <button type="submit">Nullstill fremdrift</button>
                     </form>

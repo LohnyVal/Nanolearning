@@ -27,7 +27,12 @@
             <%  } %>
             <% if(lesson.id === 3){ %>
                 <h3 class="folder-description-title">Slik kan det se ut hvis du bruker ls på hjemmemappen din</h3>
-                  <p class="folder-description">Dette er noe av resultatet ved å bruek kommandoen ls. Den viser hvilke filer og mapper som likker i mappen du bruker kommandoen på!</p>
+                  <p class="folder-description">Dette er noe av resultatet ved å bruke kommandoen ls. Den viser hvilke filer og mapper som likker i mappen du bruker kommandoen på!</p>
+                  <pre class="tree"><span>$</span><%= lesson.tree %></pre>
+            <%  } %>
+             <% if(lesson.id === 4){ %>
+                <h3 class="folder-description-title">Slik ser du hvor i filsystemet du befinner deg i</h3>
+                  <p class="folder-description">Dette er resulatatet ved å bruke kommandoen pwd. Den viser hvilken mappe du begfinner deg i</p>
                   <pre class="tree"><span>$</span><%= lesson.tree %></pre>
             <%  } %>
   
@@ -40,6 +45,11 @@
                 <h3 class="folder-description-title">Dette skjer om du bruker touch kommandoen</h3>
                   <p class="folder-description">Dette er resultatet av av å bruke touch. Du oppretter en fil ved å bruke touch og et argument som index.html hvor navnet til filen og .html er filendelsen som sier noe om hva slags fil det er</p>
                   <pre class="tree"><span>$</span><%= lesson.tree %>   <span>index.html</span></pre>
+            <%  } %>
+            <% if(lesson.id === 7){ %>
+                <h3 class="folder-description-title">Dette skjer om du bruker cat kommandoen</h3>
+                  <p class="folder-description">Dette kan være resultatet av å bruke cat. Kommandoen endrer ikke innholde men leser filen og innholdet blir vist i terminalen.</p>
+                  <pre class="tree"><span>$</span><%= lesson.tree %></pre>
             <%  } %>
 
               <% if(lesson.id === 1){ %>

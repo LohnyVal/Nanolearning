@@ -2,7 +2,29 @@
 <%- include("./partials/head.ejs") %>
 <body>
     <%- include("./partials/nav.ejs") %>
-    <div class="certificate-wrapper">
-        
-    </div>
+    <main class="certificate-main">
+        <% if(getLesson){ %>
+            <div class="certificate-wrapper">
+                <div class="certificate-wrapper-top">
+                    <span class="material-symbols-outlined">
+                      workspace_premium
+                    </span>
+                    <p>Sertifikat</p>
+                </div>
+                <div class="certificate-wrapper-middle">
+                    <h1>Gartulerer, <%= username %></h1>
+                    <p>Du har fullført nanolæringskurset</p>
+                    <h2>Linux terminal og kommandoer</h2>
+                </div>
+                <div class="certificate-wrapper-bottom">
+                    <form action="/certificate/download" method="get">
+                        <button><span class="material-symbols-outlined"> download </span>Last ned sertifikat</button>
+                    </form>
+                </div>
+                
+            </div>
+          <%  } else{ %>
+            <h1>Du har ingen sertifikat nå! Fullfør en nanolæringskurs for å få sertifikat</h1>
+          <% }%>
+    </main>
 </body>

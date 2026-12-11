@@ -178,13 +178,11 @@ nav ul li{
     text-decoration: underline;
 }
 
-.nav-right li a{
-    background-color: transparent;
-    padding: 5px 20px;
-    border: 1px solid black;
+.nav-right li form button{
+    width: 100px;
+    height: 40px;
     border-radius: 20px;
-    font-family: "duru";
-
+    cursor: pointer;
 }
 
 .nav-right li a:hover{
@@ -240,6 +238,8 @@ nav ul li a{
     align-items: center;
     justify-content: space-evenly;
 }
+
+
 
 .portal-box-left-top h1{
     font-size: 2.7rem;
@@ -683,6 +683,10 @@ nav ul li a{
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.button-next{
+    cursor: pointer;
 }
 
 
@@ -1147,6 +1151,79 @@ nav ul li a{
     color: white;
     opacity: 0.7;
 }
+
+
+.certificate-main{
+    max-height: 90vh;
+}
+
+
+.certificate-wrapper{
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.513);
+    width: 40%;
+    height: 60%;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.certificate-wrapper-top, .certificate-wrapper-middle, .certificate-wrapper-bottom{
+    flex: 1;
+}
+
+
+.certificate-wrapper-top{
+    /* background-color: green; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.certificate-wrapper-top span{
+    font-size: 5rem;
+    color: orange;
+}
+
+
+.certificate-wrapper-top p{
+    font-size: 1.2rem;
+}
+
+.certificate-wrapper-middle{
+    /* background-color: orange; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;;
+}
+
+.certificate-wrapper-bottom{
+    /* background-color: pink; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    border-top: 1px solid rgba(0, 0, 0, 0.52) ;
+    align-self: center;
+}
+
+.certificate-wrapper-bottom button{
+    width: 200px;
+    height: 50px;
+    border-radius: 20px;
+    border: none;
+    background-color: #165FA5;
+    color: white;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    cursor: pointer;
+}
+
+
 
 
 @keyframes show-scorrable{

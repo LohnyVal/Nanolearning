@@ -33,7 +33,7 @@
         time: 2,
         status: "locked",
         category: "Commands:",  
-        description: "cd kommandoen gjør det mulig for brukeren å navigere i mappene på datamaskinen sin. cd står for change directory. Man kan bruke kommandoen med et argumentent som forteller hva kommandoen skal gjøre noe med",
+        description: "cd kommandoen gjør det mulig for brukeren å navigere mellom mapper på datamaskinen sin. cd står for change directory. Man kan bruke kommandoen med et argumentent som forteller hva kommandoen skal gjøre noe med",
         commands: [
             {cmd: "cd", text: "Viser mappen du står i"},
         ],
@@ -63,9 +63,9 @@
             {cmd: "ls", text: "Viser innhold i mappen"}
         ],
         examples: [
-            {cmd: "ls -l", text: "Viser innholde i mappen linje for linje med a informasjon om mapper og filer"},
+            {cmd: "ls -l", text: "Viser innholde i mappen linje for linje med informasjon om mapper og filer"},
             {cmd: "ls -a", text: "Viser alle mapper og filer inkludert sjulte filer"},
-            {cmd: "ls -la", text: "Går til den overordna mappen som den mappen du er i ligger i"}
+            {cmd: "ls -la", text: "Viser innholde i mappen linje for linje med informasjon om mapper og filer, inkludert sjulte filer"}
         ],
         tree: ` ls
         
@@ -76,7 +76,7 @@ Documents  Downloads`
         number: 4,
         title: "pwd",
         title_option: "Eksempel",
-        usage_area: "Det finnes options til kommandoen men er sjelden brukt, men her er et senario hvordan kommandoen blir brukt i praksis.",
+        usage_area: "Det finnes options til kommandoen men er sjeldent brukt, men her er et senario hvordan kommandoen blir brukt i praksis.",
         time: 2,
         status: "locked",
         category: "Commands",
@@ -89,6 +89,9 @@ Documents  Downloads`
             {cmd: "pwd", text: "Sjekker om man har kommet inn på valgt mappe"},
             {cmd: "ls", text: "Viser alt innholde i mappen"}
         ],
+        tree: ` pwd
+        
+/home/username`
     },
     {
         id: 5,
@@ -104,7 +107,7 @@ Documents  Downloads`
         ],
         examples: [
             {cmd: "mkdir bilder", text: "Lager en mappe som heter bilder hvor argumentet er navnet på mappen du lager"},
-            {cmd: "mkdir -v bilder", text: "Laget en mappe som heter bilder. Vi legger -v som står for verbose som skriver ut en bekrefteolse på at mappen er laget"}
+            {cmd: "mkdir -v bilder", text: "Laget en mappe som heter bilder. Vi legger -v som står for verbose som skriver ut en bekreftelse på at mappen er laget"}
         ],
         tree: ` mkdir bilder
 
@@ -118,14 +121,13 @@ Documents  Downloads`
         time: 2,
         status: "locked",
         category: "Commands:",
-        description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
+        description: "touch er en kommando som lar deg opprette filer raskt. Man kan opprette en eller flere filer men en kommando som gjør opprettelse av filer mer effektivt",
         commands: [
             {cmd: "touch", text: "Viser mappen du står i"},
         ],
         examples: [
             {cmd: "touch index.html main.css script.js", text: "Lager flere filer med mellom rom mellom vært argument"},
             {cmd: "touch -c", text: "Lager ikke filen om den allerede eksisterer"},
-            {cmd: "ls", text: "Sjekker om filen er opprettet"},
         ],
         tree: ` touch index.html
 
@@ -135,13 +137,33 @@ Documents  Downloads`
         id: 7,
         number: 7,
         title: "cat",
+        title_option: "Option og jokertegn",
+        usage_area: "Jokertegn betyr (hva som helst). Kommandoen som brukes i visningen nede viser alt innhold i filene i mappen du er i som slutter på .txt",
         time: 2,
         status: "locked",
         category: "Commands:",
-        description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
+        description: "cat er en kommando som viser innholdet in filer. cat står for concatenate. cat ender ikke filene men viser innholde i filen i terminalen",
         commands: [
             {cmd: "cat", text: "Viser mappen du står i"},
-        ]
+        ],
+        examples: [
+            {cmd: "cat index.html", text: "Viser innholdet i index.html filen i terminalen"},
+            {cmd: "cat index.html main.css script.js", text: "Viser innholde av alle filene etter hverandre"},
+            {cmd: "cat *.css", text: "Viser alle filene i mappen som har .txt som filendelse"},
+
+        ],
+        tree: ` cat index.html
+
+
+app.get("/", async (req, res) =>{
+
+    const burger = await Burger.find();
+    console.log(burger)
+
+    res.render("index", {burger})
+
+})
+`  
     },
     {
         id: 8,
@@ -154,7 +176,25 @@ Documents  Downloads`
         commands: [
             {cmd: "man", text: "Viser mappen du står i"},
 
-        ]
+        ],
+        examples: [
+            {cmd: "cat index.html", text: "Viser innholdet i index.html filen i terminalen"},
+            {cmd: "cat index.html main.css script.js", text: "Viser innholde av alle filene etter hverandre"},
+            {cmd: "cat *.css", text: "Viser alle filene i mappen som har .txt som filendelse"},
+
+        ],
+        tree: ` cat index.html
+
+
+app.get("/", async (req, res) =>{
+
+    const burger = await Burger.find();
+    console.log(burger)
+
+    res.render("index", {burger})
+
+})
+`  
     },
 
 ]

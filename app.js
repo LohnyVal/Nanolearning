@@ -13,7 +13,8 @@ mongoose.connect(process.env.MONGODB)
 const User = require("./model/User");
 const lessons = require("./data/lesson")
 const Question = require("./model/Question");
-const Answer = require("./model/Answer")
+const Answer = require("./model/Answer");
+const lesson = require("./data/lesson");
 
 
 const app = express();
@@ -23,7 +24,27 @@ app.use(express.urlencoded({extended:true}));
 app.use(express.static("public"));
 app.use(cookieParser())
 
- 
+app.use((req, res, next) =>{ // middleware
+    const token = req.cookies.token;
+    if(!token){
+        return next()
+    }
+
+    jwt.verify(token, process.env.SECRET_JWT, (err, payload) =>{
+        if(!err){
+            req.userId = payload.userId
+        }
+
+        next()
+    })
+})
+
+function requireLogin(req, res, next) {
+    if (!req.userId){
+        return res.redirect("/");
+    } 
+    next();
+}
 
 
 app.get("/", (req, res) =>{
@@ -31,12 +52,15 @@ app.get("/", (req, res) =>{
 });
 
 
-app.get("/portal", (req, res) =>{
+app.get("/portal", requireLogin, (req, res) =>{
     const totalTime = lessons.reduce((sum, lesson) => sum + lesson.time, 0)
     const done = lessons.filter(l => l.status === "ok").length;
-    const percent = Math.round(done / lessons.length * 100);
+    const percent = Math.round(done / lessons.length * 100)
 
-    res.render("portal", {lessons, totalTime, done, percent});
+    const lessonStarted = lessons.some(l => l.status === "ok" || l.status === "cur")
+
+
+    res.render("portal", {lessons, totalTime, done, percent, lessonStarted});
 });
 
 
@@ -45,7 +69,7 @@ app.get("/register", (req, res) =>{
 });
 
 
-app.get("/lesson/:id", (req, res) => {
+app.get("/lesson/:id", requireLogin, (req, res) => {
     const id = Number(req.params.id);
     const lesson = lessons.find(l => l.id === id);
 
@@ -72,13 +96,13 @@ app.get("/lesson/:id", (req, res) => {
 });
 
 
-app.get("/answers", async (req, res) =>{
+app.get("/answers", requireLogin, async (req, res) =>{
     const answer_count = await Answer.countDocuments({isCorrect: true})
     const get_all_answers = await Answer.countDocuments();
     res.render("answers", {answer_count, get_all_answers})
 })
 
-app.get("/quiz/:id", async (req, res) =>{
+app.get("/quiz/:id", requireLogin, async (req, res) =>{
     const id = Number(req.params.id);
     const get_quiz = await mongoose.connection.db.collection("quizzes").findOne({_id: "nano-quiz"})
 
@@ -97,16 +121,45 @@ app.get("/quiz/:id", async (req, res) =>{
 
 
 
-app.get("/certificate", (req, res) =>{
-    const allDone = lessons.every(l => l.status === "ok")
-    if(!allDone){
-        return res.redirect("/portal")
-    }
-    res.render("certificate")
+app.get("/certificate", requireLogin, async (req, res) =>{
+    const getLesson = lessons.every(l => l.status === "ok");
+    const user = await User.findById(req.userId);
+    res.render("certificate", {getLesson, username: user.username})
 })
 
 
-app.post("/quiz/:id/validation", async (req, res) =>{
+app.get("/certificate/download", requireLogin, async (req, res) => {
+    const allDone = lessons.every(l => l.status === "ok");
+    if (!allDone) {
+        return res.redirect("/portal");
+    }
+
+    const user = await User.findById(req.userId);
+
+    const doc = new PDFdocument({ size: "A4", layout: "landscape", margin: 50 });
+
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", "attachment; filename=sertifikat.pdf");
+
+    doc.pipe(res);
+
+    doc.fontSize(36).text("Sertifikat", { align: "center" });
+    doc.moveDown();
+    doc.fontSize(18).text("Dette bekrefter at", { align: "center" });
+    doc.moveDown();
+    doc.fontSize(28).text(user.username, { align: "center" });
+    doc.moveDown();
+    doc.fontSize(18).text("har fullført nanolæringskurset", { align: "center" });
+    doc.fontSize(22).text("Linux terminal & kommandoer", { align: "center" });
+    doc.moveDown(2);
+    doc.fontSize(14).text(new Date().toLocaleDateString("nb-NO"), { align: "center" });
+
+    doc.end();
+});
+
+
+
+app.post("/quiz/:id/validation", requireLogin, async (req, res) =>{
     const id = Number(req.params.id);
     const {answer} = req.body;
     const get_quiz = await mongoose.connection.db.collection("quizzes").findOne({_id: "nano-quiz"}) // Henter alle sprøsmål og svar fra database
@@ -144,7 +197,9 @@ app.post("/", async (req, res) =>{
         return res.status(401).redirect("/");
     }
 
-    
+    const token = jwt.sign({userId: user._id,}, process.env.SECRET_JWT, {expiresIn: "7d"})
+
+    res.cookie("token", token, {maxAge: 7 * 24 * 60 * 60 * 1000})
     
 
     res.redirect("/portal")
@@ -198,6 +253,11 @@ app.post("/lesson/:id/done", (req, res) =>{
 app.post("/reset", (req, res) =>{
     lessons.forEach(l => l.status = "locked");
     res.redirect("/portal")
+})
+
+app.post("/logout", (req, res) =>{
+    res.clearCookie("token");
+    res.redirect("/")
 })
 
 

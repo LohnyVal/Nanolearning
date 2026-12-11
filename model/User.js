@@ -7,6 +7,10 @@ const userSchema = new mongoose.Schema({
     username: {
         type: String,
         required: true
+    },
+    completed: {
+        type: [Number],
+        default: []
     }
 })
 
