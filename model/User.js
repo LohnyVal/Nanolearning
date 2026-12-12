@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema({
         required: true
     },
     completed: {
-        type: [Number],
+        type: [mongoose.Schema.Types.ObjectId],
         default: []
     }
 })

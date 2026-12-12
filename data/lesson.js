@@ -5,7 +5,6 @@
         title: "Hva er terminalen?",
         title_option: "Hva er option og argumenter?",
         time: 2,
-        status: "locked",
         category: "Terminal:",
         description: "Terminalen lar deg som bruker styre datamskinenen din med tekst kommandoer. Vi skal se på kommandoene pwd, ls, mkdir, touch, cd, man, og cat i denne nanolæringen. La oss komme i gang med å bruke kommandoene!",
         description_option: "Options er ett tillegg man skriver etter en kommando for å endre hvordan kommandoen utføres.",
@@ -31,7 +30,6 @@
         title: "cd",
         title_option: "Argument",
         time: 2,
-        status: "locked",
         category: "Commands:",  
         description: "cd kommandoen gjør det mulig for brukeren å navigere mellom mapper på datamaskinen sin. cd står for change directory. Man kan bruke kommandoen med et argumentent som forteller hva kommandoen skal gjøre noe med",
         commands: [
@@ -55,7 +53,6 @@
         title: "ls",
         title_option: "Options",
         time: 2,
-        status: "locked",
         category: "Commands:",
         description: "ls er en kommando som lar deg se innholdet i en mappe. Kommandoen brukes for å gjøre det lettere å se hvilke mapper eller filler du jobber med eller for å skjekke om en fil eller mappe eksisterer i mappen. ls kommandoen har mange andre nyttige funksjoner som vi ser på mer i eksemplene ved bruk av options.",
         commands: [
@@ -76,9 +73,8 @@ Documents  Downloads`
         number: 4,
         title: "pwd",
         title_option: "Eksempel",
-        usage_area: "Det finnes options til kommandoen men er sjeldent brukt, men her er et senario hvordan kommandoen blir brukt i praksis.",
         time: 2,
-        status: "locked",
+        usage_area: "Det finnes options til kommandoen men er sjeldent brukt, men her er et senario hvordan kommandoen blir brukt i praksis.",
         category: "Commands",
         description: "pwd kommandoen står for print working directory og denne kommandoen viser den fullstedninge filstien til mappen du bruker kommandoen på. Kommanden blir brukt ofte ved når noen har mistet oversikten over hvilken mappe en befinner seg i. ",
         commands: [
@@ -99,7 +95,6 @@ Documents  Downloads`
         title: "mkdir",
         title_option: "Option og argument",
         time: 2,
-        status: "locked",
         category: "Commands:",
         description: "mkdir står for make directory. Directory er det engelske ordet for mappe og nå du da bruker kommandoen mkdir lages det en mappe i den mappen du står i. ",
         commands: [
@@ -119,7 +114,6 @@ Documents  Downloads`
         title: "touch",
         title_option: "Option og argument",
         time: 2,
-        status: "locked",
         category: "Commands:",
         description: "touch er en kommando som lar deg opprette filer raskt. Man kan opprette en eller flere filer men en kommando som gjør opprettelse av filer mer effektivt",
         commands: [
@@ -140,7 +134,6 @@ Documents  Downloads`
         title_option: "Option og jokertegn",
         usage_area: "Jokertegn betyr (hva som helst). Kommandoen som brukes i visningen nede viser alt innhold i filene i mappen du er i som slutter på .txt",
         time: 2,
-        status: "locked",
         category: "Commands:",
         description: "cat er en kommando som viser innholdet in filer. cat står for concatenate. cat ender ikke filene men viser innholde i filen i terminalen",
         commands: [
@@ -170,7 +163,6 @@ app.get("/", async (req, res) =>{
         number: 8,
         title: "man",
         time: 2,
-        status: "locked",
         category: "Hjelp:",
         description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
         commands: [

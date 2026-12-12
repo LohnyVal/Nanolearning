@@ -15,6 +15,7 @@ const lessons = require("./data/lesson")
 const Question = require("./model/Question");
 const Answer = require("./model/Answer");
 const lesson = require("./data/lesson");
+const Lesson = require("./model/Lesson")
 
 
 const app = express();
@@ -236,17 +237,23 @@ app.post("/register", async (req, res) =>{
 })
 
 
-app.post("/lesson/:id/done", (req, res) =>{
+app.post("/lesson/:id/done", requireLogin, async (req, res) => {
     const id = Number(req.params.id);
-    const lesson = lessons.find(l => l.id === id);
-    if(!lesson){
-        return res.send("There is no such lesson in this nanoteaching website!")
+
+    const lesson = await Lesson.findOne({ id: id });
+
+    if (!lesson) {
+        return res.send("Fant ikke leksjonen");
     }
 
-    lesson.status = "ok";
+    await User.findByIdAndUpdate(req.userId, {
+        $addToSet: { completed: lesson._id }
+    });
 
-    res.redirect(id < lessons.length ? `/lesson/${id + 1}` : "/certificate")
-})
+    res.redirect(id < await Lesson.countDocuments() 
+        ? `/lesson/${id + 1}` 
+        : "/certificate");
+});
 
 
 
