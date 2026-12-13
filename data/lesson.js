@@ -7,11 +7,11 @@
         time: 2,
         status: "locked",
         category: "Terminal:",
-        description: "Terminalen lar deg som bruker styre datamskinenen din med tekst kommandoer. Vi skal se på kommandoene pwd, ls, mkdir, touch, cd, man, og cat i denne nanolæringen. La oss komme i gang med å bruke kommandoene!",
+        description: "Terminalen er et tesktbasert grensesnitt som lar deg som bruker styre datamskinenen din med tekst kommandoer uten at du behøver å klikke. Programmet som tolker teksten i terminlen kalles for ett shell. Vi skal se på kommandoene pwd, ls, mkdir, touch, cd, man, og cat i dette nanolæringskurset. La oss komme i gang med å bruke kommandoene!",
         description_option: "Options er ett tillegg man skriver etter en kommando for å endre hvordan kommandoen utføres.",
         description_argument: "Et argument i Linux er informasjon man gir til en kommando og forteller kommandoen hva den skal jobbe med. ",
         commands: [
-            {cmd: "pwd", text: "Viser mappen du står i"},
+            {cmd: "pwd", text: "Viser hele stien til mappen du er i"},
             {cmd: "ls", text: "Viser innhold i mappen"},
             {cmd: "mkdir", text: "Lager en mappe i mappen du er i"},
             {cmd: "touch", text: "lager en fil i mappen du er i"},
@@ -80,7 +80,7 @@ Documents  Downloads`
         time: 2,
         status: "locked",
         category: "Commands",
-        description: "pwd kommandoen står for print working directory og denne kommandoen viser den fullstedninge filstien til mappen du bruker kommandoen på. Kommanden blir brukt ofte ved når noen har mistet oversikten over hvilken mappe en befinner seg i. ",
+        description: "pwd kommandoen står for print working directory og denne kommandoen viser den fullstedninge filstien til mappen du bruker kommandoen på. Kommandoen blir brukt ofte ved når noen har mistet oversikten over hvilken mappe en befinner seg i. ",
         commands: [
             {cmd: "pwd", text: "Viser mappen du står i"},
         ],
@@ -101,7 +101,7 @@ Documents  Downloads`
         time: 2,
         status: "locked",
         category: "Commands:",
-        description: "mkdir står for make directory. Directory er det engelske ordet for mappe og nå du da bruker kommandoen mkdir lages det en mappe i den mappen du står i. ",
+        description: "mkdir står for make directory. Directory er det engelske ordet for mappe og når du da bruker kommandoen mkdir lages det en mappe i den mappen du står i. ",
         commands: [
             {cmd: "mkdir", text: "Viser mappen du står i"},
         ],
@@ -148,8 +148,8 @@ Documents  Downloads`
         ],
         examples: [
             {cmd: "cat index.html", text: "Viser innholdet i index.html filen i terminalen"},
-            {cmd: "cat index.html main.css script.js", text: "Viser innholde av alle filene etter hverandre"},
-            {cmd: "cat *.css", text: "Viser alle filene i mappen som har .txt som filendelse"},
+            {cmd: "cat index.html main.css script.js", text: "Viser innholdet av alle filene etter hverandre"},
+            {cmd: "cat *.css", text: "Viser innholdet i alle filene i mappen som har .txt som filendelse"},
 
         ],
         tree: ` cat index.html
@@ -169,10 +169,11 @@ app.get("/", async (req, res) =>{
         id: 8,
         number: 8,
         title: "man",
+        title_option: "Option og argument",
         time: 2,
         status: "locked",
         category: "Hjelp:",
-        description: "Terminalen lar den som bruker styre datamskinenen din med tekst kommandoer. La os se på none konkrete eksempler på kommando bruk i terminalen",
+        description: "Kommandoen man er en forkortelse for manual og er manualsiden for en annen kommando. Du kan bruke for eksempel man på alle kommandoene som vi har gått igjennom i denne nanolæringskurset.",
         commands: [
             {cmd: "man", text: "Viser mappen du står i"},
 
@@ -183,17 +184,13 @@ app.get("/", async (req, res) =>{
             {cmd: "cat *.css", text: "Viser alle filene i mappen som har .txt som filendelse"},
 
         ],
-        tree: ` cat index.html
+        tree: ` man ls
+
+-C Force multi-column output; this 
+    is the default 
+    when output is to a terminal.
 
 
-app.get("/", async (req, res) =>{
-
-    const burger = await Burger.find();
-    console.log(burger)
-
-    res.render("index", {burger})
-
-})
 `  
     },
 
